@@ -1,0 +1,47 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          devuan-auto
+# Required-Start:    $network
+# Required-Stop:
+# Default-Start:     2 3 4 5
+# Default-Stop:
+# Short-Description: First-boot Devuan setup
+### END INIT INFO
+
+REPO="/opt/devuan-auto"
+BOOTSTRAP="$REPO/post-install/bootstrap/install.sh"
+MARKER="/var/lib/devuan-auto/completed"
+LOG="/var/log/devuan-auto.log"
+
+case "$1" in
+    start)
+        # Do nothing if installation already completed
+        [ -f "$MARKER" ] && exit 0
+
+        mkdir -p /var/lib/devuan-auto
+
+        echo "Starting first-boot installation..."
+
+        if bash "$BOOTSTRAP" >> "$LOG" 2>&1; then
+            touch "$MARKER"
+            update-rc.d -f devuan-auto remove
+            echo "First-boot installation completed."
+        else
+            echo "Installation failed. It will retry on the next boot."
+            exit 1
+        fi
+        ;;
+
+    stop)
+        ;;
+
+    restart|force-reload)
+        ;;
+
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
+
+exit 0
