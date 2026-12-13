@@ -19,6 +19,7 @@ apt-get install -y \
     tmux \
     neovim \
     ranger \
+    newsboat \
     tintin++
 
 echo "Installing utilities..."
