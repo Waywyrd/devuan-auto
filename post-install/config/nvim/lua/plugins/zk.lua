@@ -13,5 +13,15 @@ return {
                 },
             },
         },
+
+        keys = {
+            { "<leader>zn", "<Cmd>ZkNew<CR>", desc = "New note" },
+            { "<leader>zz", "<Cmd>ZkNotes<CR>", desc = "Browse notes" },
+            { "<leader>zm", "<Cmd>ZkMatch<CR>", desc = "Search notes" },
+            { "<leader>zb", "<Cmd>ZkBacklinks<CR>", desc = "Browse backlinks" },
+            { "<leader>zt", "<Cmd>ZkTags<CR>", desc = "Browse tags" },
+        },
     },
 }
+
+

@@ -22,6 +22,8 @@ vim.opt.rtp:prepend(lazypath)
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
+vim.env.ZK_NOTEBOOK_DIR = vim.fn.expand("~/Documents/Notes")
+
 -- Basic editor settings
 vim.opt.number = true
 vim.opt.relativenumber = true
