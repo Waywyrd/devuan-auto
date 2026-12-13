@@ -41,3 +41,11 @@ vim.opt.mouse = "a"
 
 -- Load plugins
 require("lazy").setup("plugins")
+
+vim.keymap.set("n", "<leader>?", function()
+    vim.cmd("edit " .. vim.fn.fnameescape(
+        vim.fn.stdpath("config") .. "/KEYBINDINGS.md"
+    ))
+end, {
+    desc = "Open keybindings reference",
+})
