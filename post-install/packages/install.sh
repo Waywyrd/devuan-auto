@@ -52,6 +52,6 @@ fi
 
 install -m 755 "$ZK_BINARY" /usr/local/bin/zk
 
-zk --version
+/usr/local/bin/zk --version
 
 echo "Package installation complete."
