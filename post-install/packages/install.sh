@@ -20,7 +20,7 @@ apt-get install -y \
     neovim \
     ranger \
     newsboat \
-    tintin++
+    mudlet
 
 echo "Installing utilities..."
 
