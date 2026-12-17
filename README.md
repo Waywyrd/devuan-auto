@@ -15,7 +15,7 @@ The installer still asks for:
 The [workstation](https://github.com/Waywyrd/workstation) repository sets up the rest. After the first login:
 
 ```sh
-sudo apt install -y git gh && gh auth login && gh repo clone Waywyrd/workstation && workstation/bootstrap.sh
+sudo apt update && sudo apt install -y git gh && gh auth login && gh repo clone Waywyrd/workstation && workstation/bootstrap.sh
 ```
 
 Then restart.
